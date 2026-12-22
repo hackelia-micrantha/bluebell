@@ -1,43 +1,10 @@
-# Repository Guidelines
+# Bluebell contributor guidance
 
-## Project Structure & Module Organization
-This repository is centered on the Kotlin Multiplatform SDK in [`sdk/`](./sdk).
-- `sdk/library`: main published SDK module (`commonMain`, `androidMain`, `iosMain`, `linuxX64Main` + platform tests).
-- `sdk/krux`: secondary KMP module with Android/iOS targets and host/device tests.
-- `sdk/buildSrc`: shared Gradle convention/plugin code used by modules.
-- `docs/`: documentation workspace (currently minimal).
+This repository owns the public project description, website and design proposals. Keep reusable Kotlin Multiplatform patterns separate from application-specific gameplay, providers and privacy decisions.
 
-Keep shared business logic in `commonMain`; use platform source sets only for platform-specific APIs.
+- Check links and paths against a clean checkout. Review the rendered website at narrow and wide widths when changing HTML.
+- Describe proposals as proposals. Only document installation, target support or release commands when a consumer can verify them from approved public material.
+- Preserve licensing, notices and provenance. Keep nonpublic source, internal operations and credentials out of public changes.
+- Use concise, imperative commit subjects and prefer Conventional Commits. Keep changes focused. In the pull request, summarize the change, link related issues, list checks and results, and include screenshots for visible website changes.
 
-## Build, Test, and Development Commands
-Run commands from `sdk/`.
-- `./gradlew build`: compile all modules and run configured checks.
-- `./gradlew check`: run verification tasks (including lint/test where configured).
-- `./gradlew :library:build`: build only the main SDK module.
-- `./gradlew :krux:build`: build only the `krux` module.
-- `./gradlew :library:publishToMavenLocal`: publish artifacts locally for integration testing.
-- `./gradlew :library:publishToMavenCentral`: publish release artifacts (requires signing and Maven credentials).
-
-Tip: use `./gradlew tasks --all` to inspect target-specific tasks on your machine.
-
-## Coding Style & Naming Conventions
-- Kotlin style is `official` (`sdk/gradle.properties`); follow idiomatic Kotlin and keep files focused.
-- Use 4-space indentation, PascalCase for types, camelCase for functions/properties, and lowercase package names (`com.micrantha.bluebell...`).
-- Match source-set naming conventions (`commonMain`, `androidMain`, `iosTest`, etc.).
-- Prefer small, composable modules and unidirectional data flow patterns already used in `library`.
-
-## Testing Guidelines
-- Primary framework: `kotlin.test`; Android instrumentation uses `androidx.test`.
-- Place tests in matching source sets (`commonTest`, `jvmTest`, `linuxX64Test`, `androidHostTest`, `androidDeviceTest`).
-- Name test files with `*Test.kt` and use descriptive test names (backticked names are acceptable).
-- Run `./gradlew check` before opening a PR.
-
-## Commit & Pull Request Guidelines
-- Follow concise, imperative commit subjects. Prefer Conventional Commit prefixes (`feat:`, `fix:`, `docs:`), consistent with existing history.
-- Keep commits scoped to one logical change.
-- PRs should include: summary, affected modules, verification steps/commands run, and linked issue(s) if applicable.
-- For UI/API behavior changes, include screenshots or sample usage snippets.
-
-## Security & Release Notes
-- Never commit secrets, signing keys, or Maven Central credentials.
-- Keep publishing configuration changes in `sdk/library/build.gradle.kts` and document release-impacting updates in the PR.
+The Pages workflow deploys `docs/` on pushes to `main`. Treat integration as a deployment decision. No SDK build is available in this checkout.
